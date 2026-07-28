@@ -1700,7 +1700,9 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
                 android.provider.CalendarContract.Instances.EVENT_ID,
                 android.provider.CalendarContract.Instances.CALENDAR_ID,
                 android.provider.CalendarContract.Instances.CALENDAR_DISPLAY_NAME,
-                android.provider.CalendarContract.Instances.ACCOUNT_NAME,
+                // OWNER_ACCOUNT is the calendar owner's email (from CalendarColumns).
+                // ACCOUNT_NAME lives on SyncColumns which Instances does not implement.
+                android.provider.CalendarContract.Instances.OWNER_ACCOUNT,
                 android.provider.CalendarContract.Instances.TITLE,
                 android.provider.CalendarContract.Instances.BEGIN,
                 android.provider.CalendarContract.Instances.END,
@@ -1722,7 +1724,9 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
                 val eventIdIdx = it.getColumnIndexOrThrow(android.provider.CalendarContract.Instances.EVENT_ID)
                 val calIdx = it.getColumnIndexOrThrow(android.provider.CalendarContract.Instances.CALENDAR_ID)
                 val calNameIdx = it.getColumnIndexOrThrow(android.provider.CalendarContract.Instances.CALENDAR_DISPLAY_NAME)
-                val accountIdx = it.getColumnIndexOrThrow(android.provider.CalendarContract.Instances.ACCOUNT_NAME)
+                // OWNER_ACCOUNT (calendar owner email). Ships as JSON key `account_name`
+                // so the backend contract does not change.
+                val accountIdx = it.getColumnIndexOrThrow(android.provider.CalendarContract.Instances.OWNER_ACCOUNT)
                 val titleIdx = it.getColumnIndexOrThrow(android.provider.CalendarContract.Instances.TITLE)
                 val startIdx = it.getColumnIndexOrThrow(android.provider.CalendarContract.Instances.BEGIN)
                 val endIdx = it.getColumnIndexOrThrow(android.provider.CalendarContract.Instances.END)
