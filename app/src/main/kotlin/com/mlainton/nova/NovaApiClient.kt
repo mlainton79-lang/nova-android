@@ -1305,6 +1305,8 @@ object NovaApiClient {
     data class CalendarEvent(
         val eventId: String,
         val calendarId: String,
+        val calendarName: String?,
+        val accountName: String?,
         val title: String,
         val startMs: Long,
         val endMs: Long,
@@ -1376,6 +1378,8 @@ object NovaApiClient {
                 eventsArray.put(JSONObject().apply {
                     put("event_id", e.eventId)
                     put("calendar_id", e.calendarId)
+                    if (!e.calendarName.isNullOrBlank()) put("calendar_name", e.calendarName)
+                    if (!e.accountName.isNullOrBlank()) put("account_name", e.accountName)
                     put("title", e.title)
                     put("start_ms", e.startMs)
                     put("end_ms", e.endMs)

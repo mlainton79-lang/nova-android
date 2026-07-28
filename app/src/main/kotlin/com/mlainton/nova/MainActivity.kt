@@ -1699,6 +1699,8 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
             val projection = arrayOf(
                 android.provider.CalendarContract.Instances.EVENT_ID,
                 android.provider.CalendarContract.Instances.CALENDAR_ID,
+                android.provider.CalendarContract.Instances.CALENDAR_DISPLAY_NAME,
+                android.provider.CalendarContract.Instances.ACCOUNT_NAME,
                 android.provider.CalendarContract.Instances.TITLE,
                 android.provider.CalendarContract.Instances.BEGIN,
                 android.provider.CalendarContract.Instances.END,
@@ -1719,6 +1721,8 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
             cursor?.use {
                 val eventIdIdx = it.getColumnIndexOrThrow(android.provider.CalendarContract.Instances.EVENT_ID)
                 val calIdx = it.getColumnIndexOrThrow(android.provider.CalendarContract.Instances.CALENDAR_ID)
+                val calNameIdx = it.getColumnIndexOrThrow(android.provider.CalendarContract.Instances.CALENDAR_DISPLAY_NAME)
+                val accountIdx = it.getColumnIndexOrThrow(android.provider.CalendarContract.Instances.ACCOUNT_NAME)
                 val titleIdx = it.getColumnIndexOrThrow(android.provider.CalendarContract.Instances.TITLE)
                 val startIdx = it.getColumnIndexOrThrow(android.provider.CalendarContract.Instances.BEGIN)
                 val endIdx = it.getColumnIndexOrThrow(android.provider.CalendarContract.Instances.END)
@@ -1736,6 +1740,8 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
                         NovaApiClient.CalendarEvent(
                             eventId = "$baseEventId:$start",
                             calendarId = it.getLong(calIdx).toString(),
+                            calendarName = it.getString(calNameIdx),
+                            accountName = it.getString(accountIdx),
                             title = it.getString(titleIdx) ?: "Untitled",
                             startMs = start,
                             endMs = end,
