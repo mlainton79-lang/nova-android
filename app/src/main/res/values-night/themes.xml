@@ -12,8 +12,7 @@
         <item name="colorOnPrimary">@color/nova_bg</item>
         <item name="colorSecondary">@color/nova_accent</item>
         <item name="colorOnSecondary">@color/nova_bg</item>
-        <item name="colorBackground">@color/nova_bg</item>
-        <item name="colorOnBackground">@color/nova_text</item>
+        <item name="android:colorBackground">@color/nova_bg</item>
         <item name="colorSurface">@color/nova_surface</item>
         <item name="colorOnSurface">@color/nova_text</item>
         <item name="colorSurfaceVariant">@color/nova_raised</item>
