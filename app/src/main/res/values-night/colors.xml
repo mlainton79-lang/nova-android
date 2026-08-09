@@ -1,11 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Brick 1: dark-only app. values-night mirrors values to stay in sync
+         even if the theme is ever toggled to DayNight in the future. -->
+    <color name="nova_bg">#0B0F14</color>
+    <color name="nova_surface">#121820</color>
+    <color name="nova_raised">#1A222C</color>
+    <color name="nova_line">#232D38</color>
+    <color name="nova_text">#E8EDF2</color>
+    <color name="nova_muted">#8A97A6</color>
+    <color name="nova_accent">#45D6C3</color>
+    <color name="nova_warn">#E0B15C</color>
+    <color name="nova_bad">#E5737F</color>
+    <color name="nova_ok">#5CC98A</color>
+
     <color name="nova_black">#000000</color>
-    <color name="nova_surface">#0A0A0F</color>
     <color name="nova_cyan">#00D4FF</color>
+    <color name="nova_cyan_dim">#0099BB</color>
     <color name="nova_text_primary">#EEEEFF</color>
     <color name="nova_text_secondary">#8888AA</color>
     <color name="nova_text_dim">#555570</color>
     <color name="nova_border">#1E1E2E</color>
-    <color name="nova_cyan_dim">#0099BB</color>
 </resources>
