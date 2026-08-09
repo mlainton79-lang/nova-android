@@ -1041,7 +1041,7 @@ object NovaApiClient {
      */
     fun getTonyStatus(): ApiCall<TonyStatusResult> = httpGetSerialized(
         path = "/api/v1/status",
-        deserialize = { NovaJson.strict.decodeFromString(TonyStatusResult.serializer(), it) },
+        deserialize = { NovaJson.backend.decodeFromString(TonyStatusResult.serializer(), it) },
     )
 
     /**
@@ -1051,7 +1051,7 @@ object NovaApiClient {
      */
     fun getWorkerLogRecent(hours: Int = 24): ApiCall<WorkerLogResult> = httpGetSerialized(
         path = "/api/v1/admin/worker_log/recent?hours=$hours",
-        deserialize = { NovaJson.strict.decodeFromString(WorkerLogResult.serializer(), it) },
+        deserialize = { NovaJson.backend.decodeFromString(WorkerLogResult.serializer(), it) },
     )
 
     /** Actionable daily focus view: briefing, next actions, health flags, approvals. */

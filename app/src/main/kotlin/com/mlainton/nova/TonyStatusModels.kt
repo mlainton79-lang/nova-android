@@ -7,7 +7,7 @@ import kotlinx.serialization.json.JsonElement
 /**
  * Typed models for `GET /api/v1/status`.
  *
- * Discipline (matches NovaJson.strict):
+ * Discipline (matches NovaJson.backend):
  * - Required-by-contract fields: non-nullable, no default. Missing key →
  *   SerializationException (caught at the API-layer boundary as
  *   ApiCall.Failure). This surfaces backend contract drift instead of

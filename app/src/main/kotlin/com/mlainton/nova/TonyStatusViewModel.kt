@@ -103,8 +103,11 @@ class TonyStatusViewModel : ViewModel() {
                 data = result.body,
                 refreshedAt = now,
             )
+            // Brick 1: never surface exception text on the Tony Status screen.
+            // Backend/parse failures render as a single stable, user-safe line
+            // paired with the existing Retry action wired through the ViewModel.
             is ApiCall.Failure -> ScreenLoadState.Error(
-                message = result.message,
+                message = "Couldn't read status from the backend.",
                 previousData = previous,
                 refreshedAt = now,
             )

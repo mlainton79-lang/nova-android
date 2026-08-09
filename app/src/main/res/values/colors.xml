@@ -1,7 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Brick 1 mission tokens (single source of truth for theme colours). -->
+    <color name="nova_bg">#0B0F14</color>
+    <color name="nova_surface">#121820</color>
+    <color name="nova_raised">#1A222C</color>
+    <color name="nova_line">#232D38</color>
+    <color name="nova_text">#E8EDF2</color>
+    <color name="nova_muted">#8A97A6</color>
+    <color name="nova_accent">#45D6C3</color>
+    <color name="nova_warn">#E0B15C</color>
+    <color name="nova_bad">#E5737F</color>
+    <color name="nova_ok">#5CC98A</color>
+
+    <!-- Legacy tokens kept for pre-Brick-1 references; not touched this brick. -->
     <color name="nova_black">#000000</color>
-    <color name="nova_surface">#0A0A0F</color>
     <color name="nova_surface2">#0F0F1A</color>
     <color name="nova_surface3">#141420</color>
     <color name="nova_border">#1E1E2E</color>
@@ -17,5 +29,4 @@
     <color name="nova_tony_bubble">#0D1520</color>
     <color name="nova_tony_bubble_border">#0D3D55</color>
     <color name="nova_status_bg">#080810</color>
-    <color name="nova_accent">#7B5EA7</color>
 </resources>

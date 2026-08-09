@@ -5,9 +5,9 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.viewModels
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
+import com.mlainton.nova.ui.theme.NovaTheme
 
 class ApprovalInboxActivity : ComponentActivity() {
 
@@ -16,7 +16,7 @@ class ApprovalInboxActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            MaterialTheme {
+            NovaTheme {
                 Surface(modifier = Modifier.fillMaxSize()) {
                     ApprovalInboxScreen(
                         state = viewModel.state,

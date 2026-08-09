@@ -4,10 +4,10 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.viewModels
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
 import androidx.compose.foundation.layout.fillMaxSize
+import com.mlainton.nova.ui.theme.NovaTheme
 
 /**
  * Tony Status — the first real Compose screen and the foundation pattern
@@ -33,7 +33,7 @@ class TonyStatusActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            MaterialTheme {
+            NovaTheme {
                 Surface(modifier = Modifier.fillMaxSize()) {
                     TonyStatusScreen(
                         status = viewModel.status,
