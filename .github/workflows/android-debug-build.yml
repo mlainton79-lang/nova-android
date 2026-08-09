@@ -15,7 +15,8 @@ on:
 
 jobs:
   build:
-    name: Build debug APK
+    # No `name:` override — the check run inherits the job key `build`,
+    # which is what the master branch protection rule requires.
     runs-on: ubuntu-latest
 
     steps:
